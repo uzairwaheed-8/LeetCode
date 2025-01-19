@@ -1,0 +1,36 @@
+due to calculating permutations, we are getting memory exceeding error when submitting my code
+my code: 
+from itertools import permutations
+class Solution(object):
+    def nextPermutation(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: None Do not return anything, modify nums in-place instead.
+        """
+        print(nums)
+        lst = sorted(set(permutations(nums)))
+        print(lst)
+        if len(lst) < 2:
+            return 
+        if tuple(nums) == lst[-1]:
+            nums[:] = lst[0]
+        else:
+            for i in range(len(lst)):
+                if tuple(nums) == lst[i]:
+                    nums[:] = lst[i+1]
+                    return 
+        print(nums)  
+
+code passing all testcases:
+def nextPermutation(self, nums):
+        i = len(nums) - 2
+        while i >= 0 and nums[i] >= nums[i + 1]:
+            i -= 1
+        
+        if i >= 0:
+            j = len(nums) - 1
+            while nums[j] <= nums[i]:
+                j -= 1
+            nums[i], nums[j] = nums[j], nums[i]
+        
+        nums[i + 1:] = reversed(nums[i + 1:])
