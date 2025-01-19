@@ -1,0 +1,24 @@
+class Solution(object):
+    def setZeroes(self, matrix):
+        """
+        :type matrix: List[List[int]]
+        :rtype: None Do not return anything, modify matrix in-place instead.
+        """
+        col = len(matrix[0])
+        row = len(matrix)
+        # newmat = [[0 for _ in range(col)] for _ in range(row)]
+        print(col,row)
+        for i in range(row):
+            for j in range(col):
+                if matrix[i][j] == 0 :
+                    for k in range(col):
+                        if matrix[i][k] != 0:
+                            matrix[i][k] = -9999999999
+                    for k in range(row):
+                        if matrix[k][j] != 0:
+                            matrix[k][j] =  -9999999999
+
+        for i in range(row):
+            for j in range(col):
+                if matrix[i][j] ==  -9999999999:
+                    matrix[i][j] = 0
