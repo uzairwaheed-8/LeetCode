@@ -1,0 +1,12 @@
+class Solution:
+    def sortColors(self, nums : List[int])-> List[int]:
+        min_number = nums[0]
+        arr = []
+        for i in range(len(nums)):
+            for j in range(i,len(nums)-1):
+                if nums[i] > nums[j+1]:
+                    min_number = nums[j+1]
+                    nums[j+1] = nums[i]
+                    nums[i] = min_number
+             
+        return nums 
