@@ -1,0 +1,18 @@
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        profit = 0 
+        smallest_value=prices[0]
+        index = None
+        count = len(prices)
+        for i in range(1,count-1):
+            if smallest_value > prices[i]:
+                smallest_value = prices[i]
+                index = i
+        if index == count-1:
+              return profit      
+        largest_value =  prices[index+1]      
+        for i in range(index,len(prices)):
+            if largest_value < prices[i]:
+                largest_value = prices[i]
+        profit = largest_value - smallest_value 
+        return profit       
