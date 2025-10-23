@@ -1,0 +1,24 @@
+class Solution:
+    def searchMatrix(self,matrix,target):
+        rows = len(matrix)
+        cols = len(matrix[0])
+        for i in range(rows):
+            if matrix[i][-1] == target:
+                    return True
+            if matrix[i][-1] > target:
+                if cols < 2:
+                    if matrix[i][0] == target:
+                        return True
+                    else:
+                        continue  
+                if  rows < 2 : 
+                    for j in range(0,cols):
+                        if matrix[0][j] == target:
+                            return True
+                    return False                 
+                for j in range(cols):
+                    if matrix[i][j] == target:
+                        return True
+            else:
+                continue   
+        return False     
