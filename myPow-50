@@ -1,0 +1,31 @@
+class Solution:
+    # def myPow(self,x,n):
+    #     output = 1
+    #     for i in range(abs(n)):
+    #         output = output * x
+    #     if n < 0 :
+    #         output = 1 / output
+    #     return output
+
+    def myPow(self, x, n):
+        
+        if n == 0:
+            return 1
+        if x == 0:
+            return 0
+
+        output = 1
+        abs_n = abs(n)
+        
+        base = x
+        while abs_n > 0:
+            if abs_n % 2 == 1:
+                output = output * base
+            base = base * base
+            abs_n //= 2
+
+        if n < 0:
+            output = 1 / output
+
+        return output
+
