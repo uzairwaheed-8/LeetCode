@@ -1,0 +1,26 @@
+from typing import List
+
+class Solution:
+    def countPaths(self, i: int, j: int, m: int, n: int, arr: List[List[int]]) -> int:
+      
+        if i == m - 1 and j == n - 1:
+            return 1
+
+        if i >= m or j >= n:
+            return 0
+
+        if arr[i][j] != -1:
+            return arr[i][j]
+
+        arr[i][j] = (
+            self.countPaths(i + 1, j, m, n, arr) +
+            self.countPaths(i, j + 1, m, n, arr)
+        )
+        return arr[i][j]
+
+    def uniquePaths(self, m: int, n: int) -> int:
+        arr = [[-1] * n for _ in range(m)]
+        return self.countPaths(0, 0, m, n, arr)
+
+
+        
