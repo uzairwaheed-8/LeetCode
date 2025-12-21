@@ -1,0 +1,49 @@
+#optimal solution
+
+class Solution:
+    def fourSum(self, nums: List[int], target: int) -> List[int]:
+        nums.sort()
+        length = len(nums)
+        output_arr = []
+        for i in range(length-3):
+            if i > 0 and nums[i] == nums[i-1]:
+                continue
+            for j in range(i+1,length-2):
+                if j > i+1 and nums[j] == nums[j-1]:
+                    continue
+                k = j+1
+                l = length -1 
+                while(k<l):
+                    sums = nums[i] + nums[j] + nums[k] +nums[l]
+                    if sums == target:
+                        output_arr.append([nums[i],nums[j],nums[k],nums[l]])
+                        k = k+1 
+                        l = l-1
+                        while(k<l and nums[k]== nums[k-1]):
+                            k = k+1 
+                        while (k<l ) and nums[l] == nums[l+1]:
+                             l= l-1    
+                    elif sums < target:
+                        k = k+1
+                    else:
+                        l = l-1            
+        return output_arr
+
+#brute force solution 
+from itertools import combinations
+
+class Solution:
+    def fourSum(self, nums: List[int], target: int) -> List[int]:
+
+        output = set()
+        output_arr = []
+        for result in combinations(nums, 4):
+            sorted_result = tuple(sorted(result))
+            if sum(sorted_result) == target:
+                output.add(sorted_result)
+        for item in output:
+            output_arr.append(list(item))
+        return output_arr
+
+
+        
