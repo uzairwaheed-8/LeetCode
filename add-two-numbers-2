@@ -1,0 +1,39 @@
+class Solution:
+    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
+        dummy1 = ListNode(0)
+        curr1 = l1
+        curr2 = l2
+        dum = dummy1
+        remainder = 0
+        while curr1 or curr2:
+            if curr2 is None:
+                sumi = curr1.val + remainder
+                curr1 = curr1.next
+            elif curr1 is None: 
+                sumi  = curr2.val + remainder
+                curr2 = curr2.next
+            else:    
+                sumi = curr1.val + curr2.val + remainder
+                curr2 = curr2.next
+                curr1 = curr1.next
+            if sumi > 9:
+                sum_str = str(sumi)
+                val = int(sum_str[-1])
+                remainder = int(sum_str[-2])
+            else:
+                val = sumi
+                remainder = 0
+                
+            curr_node= ListNode(val)
+            dum.next = curr_node
+            dum= dum.next
+           
+        if remainder > 0:
+            curr_node= ListNode(remainder)
+            dum.next = curr_node   
+
+
+        return dummy1.next 
+            
+
+        
