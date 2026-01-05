@@ -1,0 +1,40 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, x):
+#         self.val = x
+#         self.next = None
+
+class Solution:
+    def getIntersectionNode(self, headA: ListNode, headB: ListNode) -> Optional[ListNode]:
+        curr1 = headA
+        curr2 = headB
+        l1 = 0 
+        l2 = 0
+        while curr1:
+            l1 = l1+1
+            curr1 = curr1.next
+        while curr2:
+            l2 = l2+1
+            curr2 = curr2.next
+        curr1 =headA
+        curr2 = headB    
+        if l1>l2:
+            diff = l1-l2
+            while diff:
+                curr1 =curr1.next
+                diff = diff-1
+        else:
+            diff = l2-l1
+            while diff:
+                curr2 =curr2.next
+                diff = diff-1
+
+        while curr1:
+            if curr1 == curr2:
+                node = ListNode(curr1.val)
+                print(node)
+                return node  
+            curr2  = curr2.next   
+            curr1 = curr1.next
+
+        return None
