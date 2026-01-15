@@ -1,0 +1,31 @@
+class Solution:
+    def reverseLinkList(self, head: Optional[ListNode]):
+        curr = head
+        prev = None 
+        while curr:
+            nextNode= curr.next
+            curr.next = prev
+            prev = curr
+            curr = nextNode
+        return prev
+
+    def isPalindrome(self, head: Optional[ListNode]) -> bool:
+        fast =  head
+        slow = head 
+
+        while fast and fast.next:
+            fast = fast.next.next
+            slow = slow.next
+       
+        curr = head
+        reverse2ndpart = self.reverseLinkList(slow) 
+    
+        while reverse2ndpart:
+            if curr.val == reverse2ndpart.val:
+                curr = curr.next
+                reverse2ndpart =  reverse2ndpart.next
+                continue 
+            else:
+                return False
+              
+        return True
