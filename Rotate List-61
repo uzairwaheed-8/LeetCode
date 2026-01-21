@@ -1,0 +1,38 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def rotate(self, head):
+        first = head
+        second_last = head
+        last = head
+
+        while second_last.next.next:
+            second_last = second_last.next
+
+        last = second_last.next
+        second_last.next =None 
+        last.next = head
+
+        return last 
+
+    def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
+        if head is None:
+            return None
+        if head.next is None:
+            return head
+        l_ptr = head
+        l=0
+        while l_ptr:
+            l_ptr= l_ptr.next
+            l=l+1
+        k = k%l     
+        curr = head
+        while k>0:
+            curr = self.rotate(curr)
+            k= k-1
+        return curr    
+           
+        
