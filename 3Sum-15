@@ -1,0 +1,46 @@
+# class Solution:
+#     def threeSum(self, nums: List[int]) -> List[List[int]]:
+#         output = set()
+#         l = len(nums)
+#         for i in range(l):
+#             for j in range(i,l):
+#                 for k in range(j,l):
+#                     sumi = nums[i]+nums[j]+nums[k]
+#                     print(nums[i],nums[j],nums[k])
+#                     print(sumi)
+#                     if sumi == 0 :
+#                         output.add(tuple([nums[i],nums[j],nums[k]]))
+#                         print(output)
+#                     else:
+#                         continue
+
+#         return list(output)
+class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+        output = []
+        l = len(nums)
+        nums.sort()
+          
+        for i in range(l-2):
+            if i> 0 and nums[i] == nums[i-1]:
+                continue
+            if nums[i] > 0:
+                break    
+            k=l-1
+            j=i+1
+            while j<k:
+                sumi = nums[i]+nums[j]+nums[k]
+                if sumi == 0 :
+                    output.append([nums[i],nums[j],nums[k]])
+                    k=k-1
+                    j= j+1
+                    while j < k and nums[j] == nums[j - 1]:
+                        j = j +1 
+                    while j < k and nums[k] == nums[k + 1]:
+                        k = k- 1
+                elif sumi > 0 :
+                    k=k-1
+                else:
+                    j= j+1
+
+        return output                
