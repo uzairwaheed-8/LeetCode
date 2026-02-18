@@ -1,0 +1,16 @@
+class Solution:
+    def findContentChildren(self, g: List[int], s: List[int]) -> int:
+        g.sort()
+        s.sort()
+        ls = len(s)
+        lg = len(g)
+        child_i = 0
+        cookie_j = 0
+        while child_i < lg and cookie_j < ls:
+            if g[child_i] <= s[cookie_j]:
+               child_i = child_i + 1 
+            cookie_j = cookie_j + 1    
+                  
+        return child_i          
+
+        
